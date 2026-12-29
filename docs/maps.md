@@ -44,6 +44,12 @@ special cases on 700 of 700 random graphs each; the weakest and the strongest ro
 never tells these two apart (0 failures in 2,805 worlds, otherwise 26 in 540); the question is NP-hard already without chance (600
 of 600 formulas).
 
+**With chance** (`maze/chance.py`, `scripts/free_chance.py`, about 100 s with 4 processes): change the probabilities of world u to
+P(y | x, a) best_u(y) / best_u(x). Then the payoff of any strategy under u is best_u(start) times its chance to reach an end in the changed world. So not knowing
+costs *nothing* if one strategy ends with probability 1 in all changed worlds, and *as little as one likes* if this holds up to every e > 0; the two differ, because a
+robot can test for ever without being certain. Checks: 0 differences from the old solver on 3,000 worlds without chance, from trying all strategies on 1,500 small
+worlds, from the losses after 800 steps on 1,500 worlds with two unknowns, and from whole histories on 3,000 worlds with bounded runs.
+
 In a level the robot may always give up (payoff 0.01), death pays 0, goals pay 1 / 0.6 / 0.3.
 
 ## 4. Results on the test levels

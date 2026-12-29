@@ -13,5 +13,6 @@ maze with one-way latching flaps, key doors and pits. See `docs/plan.md`.
 Randomised simulators and their maps of events: `docs/maps.md`.
 
     PYTHONPATH=. python scripts/free.py                              # the theorem on random worlds
+    PYTHONPATH=. python scripts/free_chance.py                       # the same if steps have chance
     PYTHONPATH=. python scripts/maps.py run mtest 0 1 2.0 2 1        # one level, 1,000 simulators, stiff flaps
     PYTHONPATH=. python scripts/maps_count.py                        # the counts
