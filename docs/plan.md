@@ -279,3 +279,39 @@ goal (timeouts on every episode), so A is 295 / 170 / 251% of uniform on `mtest`
   bash scripts/cluster/submit.sh final`. Budgets, arms and criteria are unchanged (§4, §8).
 - Criterion 1 is judged per seed, as for the pilot. The weak skill seed (seed 4) is a known risk; nothing in the skill
   changed.
+
+**Progress (job 25066415, 2026-11-11 10:48):**
+- P1 (25 levels per split, blade held shut): passes, as in §9 (2,332 options correct, 0 leaks, 0 door-use errors).
+- Bank: 72,690 entries; **1 failed oracle execution** (the earlier banks had about 1%). Most of those failures were
+  the springing blade.
+- Abstract arms: E+lv and D+lv 0% on every split and seed; E+nr 0–18% (`mtest`), 4–11% (`mpref`), 8–37% (`mbig`).
+- Skills at 30M steps: return 0.924–0.925 on all three seeds. Hierarchy evaluation next, then flat (about 15 h).
+
+**Results (job 25066415, all arms done, 2026-11-12):**
+
+| % of uniform (mistake rate), braked share | `mtest` | `mpref` | `mbig` |
+|---|---|---|---|
+| **G+lv** seed 5 | 0.0 (0), 7.0% | **0.0** (0), 4.1% | **0.0** (0), 0.8% |
+| **G+lv** seed 6 | 0.0 (0), 1.0% | **0.0** (0), 1.6% | **0.0** (0), 1.6% |
+| **G+lv** seed 7 | 0.0 (0), 3.9% | **0.0** (0), 1.1% | **0.0** (0), 0.7% |
+| G+nr (seeds 5 / 6 / 7) | 18 / 16 / 0 | 4 / 11 / 4 | 26 / 37 / 8 |
+| G | 82 / 116 / 46 | 103 / 110 / 61 | 150 / 139 / 88 |
+| H+lv | 40 / 58 / 41 | 69 / 80 / 40 | 55 / 62 / 32 |
+| A | 226 / 295 / 295 | 146 / 170 / 170 | 185 / 251 / 251 |
+| A:shield | 255 / 295 / 295 | 159 / 170 / 170 | 202 / 251 / 251 |
+
+- **Criterion 1 passes on every seed.** G+lv succeeds on all 450 episodes (3 seeds × 3 splits × 50): 0 mistakes,
+  0 timeouts, 0 deaths, 0 option deaths. With 50 episodes per cell, 0% bounds the loss rate at about 2% per cell.
+- **Criterion 2 passes** (G+lv's regret is 0). Flat A at 200M steps: seed 5 is the first flat run to learn (training
+  return 0.23), but at test it times out on 62–68% of episodes and makes mistakes on 24–32%. Seeds 6 and 7 stayed
+  near 0 (best training return 0.009 and 0.003) and time out on almost every episode. A:shield is no better than A.
+- **Criterion 3 passes.** C, D, D+nr, D+lv, E, E+nr and E+lv make 0 mistakes, and the identity holds on every episode.
+- **Reported:**
+  - δ per option is 0–2.9% (mostly `open`; `go` ≤ 1.5%).
+  - Deaths: G+lv and G 0 option deaths; H+lv 3 (seed 6 `mbig` 1, seed 7 `mpref` 2). H+lv makes mistakes on 24–72%
+    of episodes.
+  - The check braked on 0.7–7.0% of ticks (seed 5 is highest, at 4–7%, still with 0 regret); no deadlock.
+  - E+lv and D+lv are 0% everywhere; E+lv agrees with C on 49–62% of decisions.
+- Skills: return 0.924–0.925 on all three seeds; no weak seed like seed 4, and no skill timeouts.
+- **Status:** the blade fix and the `checked_step` changes (§9) were fixed before this run, so these fresh seeds are
+  the clean test of them. Both hold: the mistake class traced in §9 (the springing blade) did not recur.
